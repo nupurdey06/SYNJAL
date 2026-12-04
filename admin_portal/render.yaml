@@ -1,0 +1,24 @@
+# Render blueprint for the SYNJAL API. The web app is deployed on Vercel (see docs/DEPLOYMENT.md).
+services:
+  - type: web
+    name: synjal-api
+    runtime: node
+    plan: starter            # the escalation worker runs in-process, so the service must not sleep (free tier sleeps)
+    rootDir: .
+    buildCommand: npm ci && npm run api:build
+    startCommand: npm run api:start:prod
+    healthCheckPath: /api/v1/health/live
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: NODE_VERSION, value: 22 }
+      - { key: ESCALATION_WORKER_ENABLED, value: "true" }
+      - { key: SLA_L1_MINUTES, value: "300" }
+      - { key: SLA_L2_MINUTES, value: "2880" }
+      - { key: WEB_BASE_URL, sync: false }              # https://<your-vercel-url>
+      - { key: CORS_ORIGINS, sync: false }              # same origin, no trailing slash
+      - { key: NEXT_PUBLIC_SUPABASE_URL, sync: false }
+      - { key: NEXT_PUBLIC_SUPABASE_ANON_KEY, sync: false }
+      - { key: SUPABASE_SERVICE_ROLE_KEY, sync: false }
+      - { key: BREVO_API_KEY, sync: false }
+      - { key: BREVO_SENDER_EMAIL, sync: false }
+      - { key: BREVO_SENDER_NAME, value: SYNJAL }

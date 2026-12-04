@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-forest: #123d2c;
+  --color-brand: #23865a;
+  --color-mint: #dcefe3;
+  --color-navy: #0f2742;
+  /* Neutrals */
+  --color-surface: #f6f8f4;
+  --color-card: #ffffff;
+  --color-ink: #17251d;
+  --color-muted: #718078;
+  --color-line: #dfe6e0;
+  /* Status */
+  --color-success: #23865a;
+  --color-success-soft: #e3f3ea;
+  --color-warning: #e7a23b;
+  --color-warning-soft: #fcf1de;
+  --color-danger: #d9534f;
+  --color-danger-soft: #fbe8e7;
+  --color-info: #2f6f9f;
+  --color-info-soft: #e2eef6;
+  --font-sans: var(--font-geist-sans), var(--font-noto-odia), "Noto Sans Oriya", system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-surface: #0b120f;
+  --color-card: #121d18;
+  --color-brand: #2ea06d;
+  --color-ink: #ecf2ee;
+  --color-navy: #e2f2e8;
+  --color-muted: #9eb0a5;
+  --color-line: #283d32;
+  --color-mint: #1c3a2c;
+  --color-success: #45b983;
+  --color-success-soft: #173a29;
+  --color-warning: #f0b354;
+  --color-warning-soft: #362811;
+  --color-danger: #e8726e;
+  --color-danger-soft: #3b1a19;
+  --color-info: #5aa3d8;
+  --color-info-soft: #162b3b;
+}
+
+[data-theme="dark"] .bg-white {
+  background-color: var(--color-card);
+}
+
+[data-theme="dark"] .text-forest {
+  color: #84d6ad;
+}
+
+[data-theme="dark"] aside,
+[data-theme="dark"] [data-forest-surface="true"] {
+  --color-mint: #dcefe3;
+  --color-forest: #123d2c;
+  color: #ffffff;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
