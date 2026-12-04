@@ -1,0 +1,25 @@
+{
+  "name": "synjal-admin-portal",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.12"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "api:dev": "npm --workspace=apps/api run dev",
+    "api:build": "npm --workspace=apps/api run build",
+    "api:start": "npm --workspace=apps/api run start",
+    "api:test": "npm --workspace=apps/api test",
+    "web:test": "npm --workspace=apps/web run test",
+    "api:typecheck": "npm --workspace=apps/api run typecheck",
+    "api:check-supabase": "npm --workspace=apps/api run check:supabase",
+    "web:dev": "npm --workspace=apps/web run dev",
+    "web:build": "npm --workspace=apps/web run build",
+    "web:lint": "npm --workspace=apps/web run lint",
+    "typecheck": "npm run api:typecheck && npm --workspace=apps/web run typecheck",
+    "api:start:prod": "npm --workspace=apps/api run start:prod"
+  }
+}

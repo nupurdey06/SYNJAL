@@ -1,0 +1,36 @@
+{
+  "name": "@synjal/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SYNJAL Authority Portal REST API (Express + TypeScript + Supabase)",
+  "scripts": {
+    "dev": "tsx watch --env-file=../../.env src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file=../../.env dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:supabase": "tsx --env-file=../../.env src/scripts/check-supabase.ts",
+    "bootstrap-super-admin": "tsx --env-file=../../.env src/scripts/bootstrap-super-admin.ts",
+    "start:prod": "node dist/server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
