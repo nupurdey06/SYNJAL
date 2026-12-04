@@ -21,8 +21,8 @@ if (process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_ENABLE_DEV_
   throw new Error("NEXT_PUBLIC_ENABLE_DEV_AUTH_BYPASS must not be set in production. Refusing to build.");
 }
 
-// On Vercel a missing/local API URL would ship a portal that cannot reach its backend; fail the deploy instead.
-if (process.env.VERCEL && /localhost|127\.0\.0\.1/.test(process.env.NEXT_PUBLIC_API_BASE_URL ?? "localhost")) {
+// On Vercel production deploys, a missing/local API URL would ship a portal that cannot reach its backend; fail the deploy instead.
+if (process.env.VERCEL_ENV === "production" && /localhost|127\.0\.0\.1/.test(process.env.NEXT_PUBLIC_API_BASE_URL ?? "localhost")) {
   throw new Error("NEXT_PUBLIC_API_BASE_URL must be set to the deployed API URL (https://.../api/v1) in Vercel.");
 }
 
